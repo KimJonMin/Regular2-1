@@ -1,0 +1,5 @@
+# 실행하면 생기는 개인 데이터와 캐시는 올리지 않음
+data/
+__pycache__/
+*.pyc
+export*.csv
