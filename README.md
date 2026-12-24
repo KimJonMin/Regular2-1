@@ -90,10 +90,10 @@ python -m budget_app recurring apply --month 2024-02        # 보너스: 반복 
 
 | 학습 목표 | 한 줄 답 | 비유 | 적용위치 |
 |---|---|---|---|
-| 파일 기반 저장과 CRUD·검색·요약·입출력 | 추가는 파일 끝에 한 줄을 붙이고, 조회·검색·요약은 한 줄씩 훑으며, 수정·삭제는 임시 파일에 다 쓴 뒤 `os.replace`로 한 번에 바꿔 끼웁니다. | 작업일지에 덧붙이고, 고칠 때는 새 일지로 옮겨 적어 통째로 교체 | `budget_app/repository.py` 98~140, 188~203 |
+| 파일 기반 저장과 CRUD·검색·요약·입출력 | 추가는 파일 끝에 한 줄을 붙이고, 조회·검색·요약은 한 줄씩 훑으며, 수정·삭제는 임시 파일에 다 쓴 뒤 `os.replace`로 한 번에 바꿔 끼웁니다. | 작업일지에 덧붙이고, 고칠 때는 새 일지로 옮겨 적어 통째로 교체 | `budget_app/repository.py` 98, 203 |
 | 계층별 책임 | CLI는 입출력, 서비스는 규칙·계산, 저장소는 파일, 모델은 데이터 모양만 맡아서 한 곳을 고쳐도 다른 곳이 흔들리지 않습니다. | 안내 데스크 · 설계 검토팀 · 자재 창고 · 부재 일람표 | `budget_app/cli.py`, `budget_app/services.py`, `budget_app/repository.py`, `budget_app/models.py` |
-| yield 제너레이터 스트리밍 | 한 줄 넘기고 멈추기를 반복해 메모리에 지금 한 줄만 올립니다. 30만 건 파일에서 최신 10건을 고를 때 0.06MB를 썼습니다 (통째로 읽기는 약 190MB). | 자재를 한꺼번에 쏟지 않고 컨베이어 벨트로 하나씩 | `budget_app/repository.py` 70~96, 152~158, `budget_app/services.py` 50~58 |
-| 데코레이터로 공통 관심사 분리 | 오류 안내·로그·시간 측정을 데코레이터 3개로 한 번만 만들고 `@` 한 줄로 모든 명령에 붙였습니다. | 모든 작업을 감싸는 안전관리 절차 | `budget_app/decorators.py` 35~101, `budget_app/cli.py` 194~195, 459 |
+| yield 제너레이터 스트리밍 | 한 줄 넘기고 멈추기를 반복해 메모리에 지금 한 줄만 올립니다. 30만 건 파일에서 최신 10건을 고를 때 0.06MB를 썼습니다 (통째로 읽기는 약 190MB). | 자재를 한꺼번에 쏟지 않고 컨베이어 벨트로 하나씩 | `budget_app/repository.py` 70, 158, `budget_app/services.py` 50~58 |
+| 데코레이터로 공통 관심사 분리 | 오류 안내·로그·시간 측정을 데코레이터 3개로 한 번만 만들고 `@` 한 줄로 모든 명령에 붙였습니다. | 모든 작업을 감싸는 안전관리 절차 | `budget_app/decorators.py` 35, 195, 459 |
 | 타입 힌트로 입출력 계약 명확히 하기 | `Literal`, `Iterator[Transaction]`, `Budget \| None`처럼 받고 돌려주는 값을 적어 두어 편집기가 실수를 미리 잡아 줍니다. | 자재 발주서의 규격란 | `budget_app/models.py` 17, `budget_app/repository.py` 152, 263, `budget_app/decorators.py` 28~29 |
 
 ## 4. 스크린샷
