@@ -101,7 +101,7 @@ python -m budget_app export --out export.csv --month 2024-01
 | `models.py` | 모델: 데이터의 모양 | 부재 일람표 | `models.py` 25행 Transaction, 67행 Budget | 데이터 모델(Model) 계층: '데이터가 어떻게 생겼는지'만 정의한다. 비유: 건축 도면의 '부재 일람표'입니다. |
 | `validators.py` | 날짜·금액·타입 검사 | 자재 검수 | `validators.py` 22행 parse_date(), 45행 parse_amount(), 56행 parse_type() | 입력 검증 함수 모음. 비유: 자재 '입고 검사'입니다. 규격에 안 맞는 자재(잘못된 날짜, 음수 금액)는 창고에 들어가기 전에 돌려보내고, 무엇이 문제인지와 어떻게 고치면 되는지(힌트)를 알려 줍니다. |
 | `decorators.py` | 오류 안내, 실행 로그, 시간 측정 | 공통 안전관리 절차 | `decorators.py` 35행 handle_errors(), 68행 log_execution(), 85행 measure_time() | 데코레이터(Decorator): 여러 명령에 공통으로 필요한 일을 '포장지'처럼 따로 분리한다. 비유: 모든 작업에 붙는 '안전관리 절차'입니다. |
-| `formatter.py` | 한글 폭까지 맞춘 표 출력 | 도면 정리 | `formatter.py` 36행 format_table() (보너스) 콘솔 표 정렬 출력. 외부 라이브러리 없이 문자열만으로 줄을 맞춘다. |
+| `formatter.py` | 한글 폭까지 맞춘 표 출력 | 도면 정리 | `formatter.py` 36행 format_table() | (보너스) 콘솔 표 정렬 출력. 외부 라이브러리 없이 문자열만으로 줄을 맞춘다. |
 | `errors.py` | 오류 종류 정의 (원인 + 힌트) | 하자 분류표 | `errors.py` 13행 AppError | 프로그램 전체에서 쓰는 '예상된 오류' 클래스 모음. 비유: 현장에서 쓰는 '부적합 보고서(NCR) 양식'입니다. |
 | `tests/test_budget_app.py` | 자동 테스트 18개 | 준공 검사 | `tests/test_budget_app.py` 52행 TestStorage, 81행 TestCommands | 자동 테스트 (표준 라이브러리 unittest). 각 테스트는 임시 폴더를 data 폴더로 써서 실제 data/ 를 건드리지 않는다. 비유: 본 공사 전에 '시험 시공(mock-up)'을 해 보는 것. |
 | `samples/import_sample.csv` | `import` 연습용 CSV | 연습용 자재 | 1행이 헤더, 7~8행이 일부러 틀린 줄 |
