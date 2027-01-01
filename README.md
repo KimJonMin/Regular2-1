@@ -96,20 +96,14 @@ python -m budget_app export --out export.csv --month 2024-01
 |---|---|---|---|---| 
 | `__main__.py` | 실행 입구 | 정문 | `__main__.py` 12행 | 비유: 건물의 '정문'. 들어오면 바로 안내 데스크(cli.main)로 보낸다. |
 | `cli.py` | CLI: 명령 해석, 대화형 입력, 출력 | 안내 데스크 | `cli.py` 54행 build_parser(), 173행 ask(), 460행 main() | CLI(명령줄 화면) 계층: 사용자와 대화하는 '안내 데스크'. 계산이나 파일 처리는 직접 하지 않고 서비스(BudgetService)에 맡깁니다. |
-| `services.py` | 서비스: 규칙, 계산, CSV 변환 | 설계 검토팀 | `services.py` 61행 BudgetService | 서비스(Service) 계층: 가계부의 '업무 규칙'을 담당한다. 비유: '설계 검토팀'입니다.
-안내 데스크(CLI)가 받아 온 요청을 규칙에 맞는지 검토하고(카테고리 등록 여부, 예산 계산 등),
-창고 관리자(저장소)에게 자재를 꺼내거나 넣으라고 지시합니다. |
-| `repository.py` | 저장소: JSONL 읽기·쓰기, 안전한 교체 | 자재 창고 | `repository.py` 50행 JsonlFile, 143행 TransactionRepository, 223행 CategoryStore, 251행 BudgetStore |
-저장소(Repository) 계층: 파일 읽기/쓰기만 책임진다. 비유: '자재 창고 관리자'입니다.|
-| `models.py` | 모델: 데이터의 모양 | 부재 일람표 | `models.py` 25행 Transaction, 67행 Budget |
-데이터 모델(Model) 계층: '데이터가 어떻게 생겼는지'만 정의한다. 비유: 건축 도면의 '부재 일람표'입니다. |
+| `services.py` | 서비스: 규칙, 계산, CSV 변환 | 설계 검토팀 | `services.py` 61행 BudgetService | 서비스(Service) 계층: 가계부의 '업무 규칙'을 담당한다. 비유: '설계 검토팀'입니다. 안내 데스크(CLI)가 받아 온 요청을 규칙에 맞는지 검토하고(카테고리 등록 여부, 예산 계산 등), 창고 관리자(저장소)에게 자재를 꺼내거나 넣으라고 지시합니다. |
+| `repository.py` | 저장소: JSONL 읽기·쓰기, 안전한 교체 | 자재 창고 | `repository.py` 50행 JsonlFile, 143행 TransactionRepository, 223행 CategoryStore, 251행 BudgetStore | 저장소(Repository) 계층: 파일 읽기/쓰기만 책임진다. 비유: '자재 창고 관리자'입니다.|
+| `models.py` | 모델: 데이터의 모양 | 부재 일람표 | `models.py` 25행 Transaction, 67행 Budget | 데이터 모델(Model) 계층: '데이터가 어떻게 생겼는지'만 정의한다. 비유: 건축 도면의 '부재 일람표'입니다. |
 | `validators.py` | 날짜·금액·타입 검사 | 자재 검수 | `validators.py` 22행 parse_date(), 45행 parse_amount(), 56행 parse_type() | 입력 검증 함수 모음. 비유: 자재 '입고 검사'입니다. 규격에 안 맞는 자재(잘못된 날짜, 음수 금액)는 창고에 들어가기 전에 돌려보내고, 무엇이 문제인지와 어떻게 고치면 되는지(힌트)를 알려 줍니다. |
 | `decorators.py` | 오류 안내, 실행 로그, 시간 측정 | 공통 안전관리 절차 | `decorators.py` 35행 handle_errors(), 68행 log_execution(), 85행 measure_time() | 데코레이터(Decorator): 여러 명령에 공통으로 필요한 일을 '포장지'처럼 따로 분리한다. 비유: 모든 작업에 붙는 '안전관리 절차'입니다. |
 | `formatter.py` | 한글 폭까지 맞춘 표 출력 | 도면 정리 | `formatter.py` 36행 format_table() (보너스) 콘솔 표 정렬 출력. 외부 라이브러리 없이 문자열만으로 줄을 맞춘다. |
-| `errors.py` | 오류 종류 정의 (원인 + 힌트) | 하자 분류표 | `errors.py` 13행 AppError |
-프로그램 전체에서 쓰는 '예상된 오류' 클래스 모음. 비유: 현장에서 쓰는 '부적합 보고서(NCR) 양식'입니다. |
-| `tests/test_budget_app.py` | 자동 테스트 18개 | 준공 검사 | `tests/test_budget_app.py` 52행 TestStorage, 81행 TestCommands |
-자동 테스트 (표준 라이브러리 unittest). 각 테스트는 임시 폴더를 data 폴더로 써서 실제 data/ 를 건드리지 않는다. 비유: 본 공사 전에 '시험 시공(mock-up)'을 해 보는 것. |
+| `errors.py` | 오류 종류 정의 (원인 + 힌트) | 하자 분류표 | `errors.py` 13행 AppError | 프로그램 전체에서 쓰는 '예상된 오류' 클래스 모음. 비유: 현장에서 쓰는 '부적합 보고서(NCR) 양식'입니다. |
+| `tests/test_budget_app.py` | 자동 테스트 18개 | 준공 검사 | `tests/test_budget_app.py` 52행 TestStorage, 81행 TestCommands | 자동 테스트 (표준 라이브러리 unittest). 각 테스트는 임시 폴더를 data 폴더로 써서 실제 data/ 를 건드리지 않는다. 비유: 본 공사 전에 '시험 시공(mock-up)'을 해 보는 것. |
 | `samples/import_sample.csv` | `import` 연습용 CSV | 연습용 자재 | 1행이 헤더, 7~8행이 일부러 틀린 줄 |
 | `screenshots/` | 실행 화면 캡처 9장 | 준공 사진 | 4장에서 사용 |
 
