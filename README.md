@@ -122,6 +122,8 @@ python -m budget_app export --out export.csv --month 2024-01
 ### 2-3. import/export CSV 스키마
 
 CSV는 다른 프로그램과 자료를 주고받는 **납품서 양식**입니다. 칸 이름을 고정해야 서로 읽을 수 있습니다. 열 이름은 `services.py` 37행, 필수 열은 `services.py` 38행에 고정했습니다.
+CSV는 Comma-Separated Values의 약자로, 직역하면 **"쉼표로 구분된 값들"**이라는 뜻
+아주 복잡한 기능이 있는 파일이 아니라, 데이터를 쉼표(,)로 구분해서 한 줄씩 적어놓은 아주 단순한 텍스트 파일, 쉽게 비유하자면, **"엑셀(Excel)이나 구글 스프레드시트의 내용을 메모장에 옮겨 적은 것
 
 | column | required | 설명 | 적용위치 (검사하는 코드) |
 |---|---|---|---|
